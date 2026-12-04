@@ -1,0 +1,133 @@
+:root {
+  --bg: #0b0d17;
+  --panel: #171c33;
+  --line: #262d4d;
+  --text: #e9ecf8;
+  --accent: #7c5cff;
+
+  --common: #9aa3bd;
+  --rare: #3aa0ff;
+  --epic: #b25cff;
+  --legendary: #ffb938;
+}
+
+/* data-rarity="..." sets --rarity, which borders and labels use */
+[data-rarity="common"]    { --rarity: var(--common); }
+[data-rarity="rare"]      { --rarity: var(--rare); }
+[data-rarity="epic"]      { --rarity: var(--epic); }
+[data-rarity="legendary"] { --rarity: var(--legendary); }
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+body:has(.reveal.is-open) { overflow: hidden; } /* stop page scroll while the overlay is open */
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+main { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+.banner { text-align: center; margin-bottom: 64px; }
+.pack {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  aspect-ratio: 2 / 3;
+  margin: 24px auto;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 3rem;
+}
+
+/* buttons */
+.btn {
+  padding: 12px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; } /* JS sets the disabled attribute */
+.btn--primary { background: var(--accent); border-color: var(--accent); }
+
+/* collection */
+h2 { margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  aspect-ratio: 2 / 3;
+  padding: 8px;
+  border: 2px solid var(--rarity);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.tile.is-locked { border-color: var(--line); filter: grayscale(1) brightness(0.5); } /* JS adds is-locked */
+
+/* shared by tiles and revealed cards */
+.tile__art, .card__art { flex: 1; border-radius: 6px; background: var(--line); }
+.tile__rarity, .card__rarity { color: var(--rarity); font-size: 0.65rem; text-transform: uppercase; }
+.tile__name, .card__name { font-size: 0.8rem; text-align: center; }
+
+/* reveal overlay */
+.reveal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  padding: 32px 20px;
+  overflow: auto;
+  background: rgba(5, 6, 12, 0.92);
+}
+.reveal.is-open { display: flex; } /* JS adds is-open to show it */
+.reveal__inner { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.reveal__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 700px; }
+.reveal__controls { display: flex; gap: 12px; }
+
+/* card flip */
+.card {
+  position: relative;
+  width: 120px;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  perspective: 600px;
+  cursor: pointer;
+}
+.card__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+.card.is-flipped .card__inner { transform: rotateY(180deg); } /* JS adds is-flipped */
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--panel);
+  backface-visibility: hidden;
+}
+.card__face--back { align-items: center; justify-content: center; border: 2px solid var(--line); font-size: 2rem; }
+.card__face--front { transform: rotateY(180deg); border: 2px solid var(--rarity); }

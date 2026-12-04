@@ -1,0 +1,32 @@
+.card_seperation {
+    display: grid;
+    place-items: center;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+
+.card {
+    background-image: linear-gradient(to bottom right, #ff7e5f, #feb47b);
+    border-radius: 10px;
+    justify-content: center;
+    display: flex;
+    width: 120px; height: 180px; position: relative;
+    transform-style: preserve-3d;
+    transform: perspective(600px) rotateY(0deg);
+    transition: transform 0.6s;
+}
+.card.flipped 
+{
+    transform: perspective(600px) rotateY(180deg);
+    background-image: linear-gradient(to bottom right, #5f7aff, #7bcefe);
+}
+.face 
+{
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+}
+.back
+{
+    transform: rotateY(180deg);
+}

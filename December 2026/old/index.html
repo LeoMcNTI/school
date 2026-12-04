@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card Gacha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <strong>CARD GACHA</strong>
+    <!-- JS + DB: load the gem balance and write it into #gems; update after every pull -->
+    <span>◆ <span id="gems">1000</span></span>
+  </header>
+
+  <main>
+    <section class="banner">
+      <h1>Open a pack</h1>
+      <div class="pack">◆</div>
+
+      <!-- JS + DB: on click, read data-count and data-cost, check the player can afford it,
+           roll and save the result, fill #reveal-cards, then add is-open to #reveal.
+           Set "disabled" when gems are below data-cost. -->
+      <button class="btn" id="pull-1" type="button" data-count="1" data-cost="100">Pull x1 (◆ 100)</button>
+      <button class="btn btn--primary" id="pull-10" type="button" data-count="10" data-cost="900">Pull x10 (◆ 900)</button>
+    </section>
+
+    <section>
+      <h2>Collection <small><span id="owned-count">2</span> / <span id="total-count">3</span></small></h2>
+
+      <!-- JS + DB: replace the sample tiles by rendering every card from the database with #tile-template.
+           Add is-locked to cards the player doesn't own. -->
+      <div class="grid" id="collection-grid">
+        <article class="tile" data-rarity="common">
+          <span class="tile__rarity">Common</span>
+          <span class="tile__art"></span>
+          <span class="tile__name">Card 001</span>
+        </article>
+        <article class="tile" data-rarity="rare">
+          <span class="tile__rarity">Rare</span>
+          <span class="tile__art"></span>
+          <span class="tile__name">Card 002</span>
+        </article>
+        <article class="tile is-locked" data-rarity="epic">
+          <span class="tile__rarity">???</span>
+          <span class="tile__art"></span>
+          <span class="tile__name">???</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden until JS adds is-open. To preview, add is-open by hand. -->
+  <div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-label="Pull results">
+    <div class="reveal__inner">
+
+      <!-- JS: clear this, then add one card per result using #card-template. Cards start face-down. -->
+      <div class="reveal__cards" id="reveal-cards">
+        <button class="card" type="button" data-rarity="common" aria-pressed="false">
+          <span class="card__inner">
+            <span class="card__face card__face--back">◆</span>
+            <span class="card__face card__face--front">
+              <span class="card__rarity">Common</span>
+              <span class="card__art"></span>
+              <span class="card__name">Card 001</span>
+            </span>
+          </span>
+        </button>
+        <button class="card" type="button" data-rarity="rare" aria-pressed="false">
+          <span class="card__inner">
+            <span class="card__face card__face--back">◆</span>
+            <span class="card__face card__face--front">
+              <span class="card__rarity">Rare</span>
+              <span class="card__art"></span>
+              <span class="card__name">Card 002</span>
+            </span>
+          </span>
+        </button>
+        <button class="card" type="button" data-rarity="legendary" aria-pressed="false">
+          <span class="card__inner">
+            <span class="card__face card__face--back">◆</span>
+            <span class="card__face card__face--front">
+              <span class="card__rarity">Legendary</span>
+              <span class="card__art"></span>
+              <span class="card__name">Card 003</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="reveal__controls">
+        <!-- JS: toggle is-flipped on a .card when clicked (and update aria-pressed); this button adds is-flipped to all -->
+        <button class="btn" id="reveal-all" type="button">Reveal all</button>
+        <!-- JS: remove is-open from #reveal, then refresh the collection and counters -->
+        <button class="btn btn--primary" id="reveal-close" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS: copy these to create cards and tiles; set data-rarity and fill the text -->
+  <template id="card-template">
+    <button class="card" type="button" aria-pressed="false">
+      <span class="card__inner">
+        <span class="card__face card__face--back">◆</span>
+        <span class="card__face card__face--front">
+          <span class="card__rarity"></span>
+          <span class="card__art"></span>
+          <span class="card__name"></span>
+        </span>
+      </span>
+    </button>
+  </template>
+  <template id="tile-template">
+    <article class="tile">
+      <span class="tile__rarity"></span>
+      <span class="tile__art"></span>
+      <span class="tile__name"></span>
+    </article>
+  </template>
+
+  <!-- <script src="script.js" defer></script> -->
+</body>
+</html>
