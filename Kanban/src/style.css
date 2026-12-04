@@ -1,0 +1,154 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    overflow-x: hidden;
+    /*overflow-y: hidden;*/
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+    width: 100dvw;
+    background-size: 400% 400%;
+    background-color: hsl(193, 66%, 22%);
+    animation: gradient 5s ease infinite;
+}
+
+article {
+    display: flex;
+    overflow-wrap: break-word;
+    flex-direction: column;
+    border: 2px solid black;
+    height: auto;
+    width: 90%;
+    cursor: grab;
+    user-select: none;
+    transition: 0.3s;
+    padding: 1rem;
+    overflow-y: hidden;
+}
+
+article:hover {
+    transform: scale(0.98);
+}
+
+article:active {
+    cursor: grabbing;
+}
+
+.kanban-container {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    height: 90dvh;
+    width: 90%;
+    align-items: stretch;
+}
+
+.kanban-col {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    border: 3px solid hsla(0, 0%, 0%, 0.1);
+    background-color: #d4fc79;
+    text-align: center;
+    align-items: center;
+    transition: 1s;
+    background-size: 400% 400%;
+    animation: gradient 5s ease infinite;
+    padding-bottom: 1rem;
+    /*user-select: none;*/
+}
+
+.kanban-col.drag-over {
+    outline: 3px dashed rgba(0, 0, 0, 0.4);
+    outline-offset: -6px;
+}
+
+.card-list {
+    width: 100%;
+    flex: 1;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.filter-bar
+{
+    display: flex;
+    flex-direction: column;
+
+}
+
+.filter-bar input {
+    width: 60%;
+    align-self: center;
+    font: inherit;
+}
+
+#interactibles
+{
+    padding-bottom: 5px;
+    user-select: none;
+}
+
+.object
+{
+    background-color: #d4fc79;
+    border: 3px solid hsla(0, 0%, 0%, 0.1);
+    margin-top: 2px;
+}
+
+#filter-bar-colour
+{
+    background-color: #d4fc79;
+    border: 3px solid hsla(0, 0%, 0%, 0.1);
+}
+
+.context-menu {
+    position: absolute;
+    background-color: #d4fc79;
+    border: 2px solid black;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+}
+
+.context-menu-item {
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.context-menu-item:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.editing {
+    outline: 2px dashed rgba(0, 0, 0, 0.5);
+    cursor: text;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}

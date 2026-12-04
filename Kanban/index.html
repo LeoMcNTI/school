@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>kanban</title>
+  </head>
+  <body>
+      <section id="interactibles">
+          <section class="filter-bar">
+              <input id="filter-bar-colour" type="text" class="filter-input" placeholder="Filter cards..." />
+          </section>
+        <form class="card-form">
+          <input class="object" name="title" placeholder="Card title..." required />
+          <input class="object" name="description" placeholder="Card description..." required />
+          <button class="object" type="submit">Add Card</button>
+        </form>
+      </section>
+      <section class="kanban-container">
+        <div class="kanban-col" data-column-id="todo">
+          <h2>To Do</h2>
+          <div class="card-list">
+          </div>
+        </div>
+        <div class="kanban-col" data-column-id="in-progress">
+          <h2>In Progress</h2>
+          <div class="card-list">
+          </div>
+        </div>
+        <div class="kanban-col" data-column-id="review">
+          <h2>Review</h2>
+          <div class="card-list"></div>
+        </div>
+        <div class="kanban-col" data-column-id="done">
+          <h2>Done</h2>
+          <div class="card-list"></div>
+        </div>
+      </section>
+      <script type="module" src="/src/main.ts"></script>
+      <script type="module" src="/src/card.ts"></script>
+      <script type="module" src="/src/local.ts"></script>
+    </body>
+</html>
